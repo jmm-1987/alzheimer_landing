@@ -71,18 +71,15 @@ button{
 }
 
 #inicio::before{
-  left:18%;
-  background:url(3768131.jpg) center 46%/cover;
+  background:url(3768131.jpg) 80% 47%/cover;
+}
+@media(min-width:1000px){
+  #inicio::before{background-size:145% auto}
 }
 
 #inicio::after{
   background:
-    linear-gradient(
-      90deg,
-      #191e17 18%,
-      rgba(25,30,23,.72) 33%,
-      transparent 65%
-    ),
+    radial-gradient(circle at center, #10170fd1, #10170f66 48%, #10170f44),
     linear-gradient(
       #12170fc9,
       transparent 32%,
@@ -173,9 +170,9 @@ nav a:last-child{
   min-height:clamp(545px,68vh,780px);
   display:flex;
   flex-direction:column;
-  align-items:flex-start;
+  align-items:center;
   justify-content:center;
-  padding:65px 0;
+  padding:32px 0;
 }
 
 small,
@@ -200,8 +197,11 @@ small::before{
 }
 
 .hero small{
-  color:#ffbd98;
+  color:#fffaf0;
+  text-align:center;
+  text-shadow:0 1px 5px #171c14;
 }
+.hero small::before{display:none}
 
 h1,
 h2{
@@ -210,8 +210,43 @@ h2{
   margin:26px 0 39px;
 }
 
-h1{
-  max-width:1000px;
+.hero h1{margin:12px 0;font-size:inherit;line-height:1}
+.play{
+  width:min(80vw,48vh,440px);
+  min-width:min(80vw,310px);
+  aspect-ratio:1;
+  justify-content:center;
+  border-radius:50%;
+}
+.play svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  animation:spin 42s linear infinite;
+  filter:drop-shadow(0 2px 6px #10170f90);
+}
+.play text{font:56px Georgia,serif;letter-spacing:1px;fill:#fffaf0}
+.play text:last-child{font-style:italic;fill:#ffb68f}
+.hero .play span{width:26%;height:auto;aspect-ratio:1}
+.hero .play span::after{
+  border:none;
+  margin-left:7%;
+  width:32%;
+  height:38%;
+  background:#242d23;
+  clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.play:is(:hover,:focus-visible) svg,.paused .play svg,
+.paused .play span,.paused .play span::before,body:has(dialog[open]) .play svg{
+  animation-play-state:paused;
+}
+.trailer-label{font-weight:bold;text-shadow:0 1px 4px #10170f}
+.hero-footer{display:flex;justify-content:space-between;align-items:flex-start}
+.motion{border:1px solid #fff9;border-radius:50%;width:40px;height:40px;background:#17231b66}
+@media(prefers-reduced-motion:reduce){
+  .play svg{animation:none}
+  .motion{display:none}
 }
 
 /* BOTÓN REPRODUCIR */
@@ -331,7 +366,12 @@ h2{
   aspect-ratio:1 / 1.06;
   max-width:540px;
 }
+.documental-frame .floral-outline{
+  transform-origin:50% 50%;
+}
 .documental-frame svg{
+  z-index:1;
+  pointer-events:none;
   position:absolute;
   inset:0;
   width:100%;
@@ -514,8 +554,8 @@ dialog a{
     background:
       linear-gradient(
         #151a11bd,
-        transparent 25%,
-        #151a1122 40%,
+        #151a1133 25%,
+        #151a1199 54%,
         #151a11ee 80%
       );
   }
@@ -533,9 +573,8 @@ dialog a{
   }
 
   .hero{
-    min-height:590px;
-    justify-content:flex-end;
-    padding-bottom:38px;
+    min-height:clamp(470px,70svh,620px);
+    padding:54px 0 24px;
   }
 
   h1{
@@ -689,6 +728,76 @@ dialog a{
     animation:none;
   }
 }
+#musica{background:#20372f;color:#faf6ec}
+#musica small{color:#ffb68f}
+#musica h2{margin-bottom:18px}
+.album{display:grid;grid-template-columns:42% 1fr;gap:8%;align-items:center;margin-top:45px}
+.turntable{text-align:center;min-width:0}
+.vinyl{
+  width:min(94%,380px);
+  aspect-ratio:1;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:0 auto 30px;
+  box-shadow:0 16px 30px #0005,inset 0 0 0 5px #111;
+  background:conic-gradient(from 25deg,transparent,#ffffff36 12%,transparent 23% 49%,#ffffff30 62%,transparent 73%),
+    repeating-radial-gradient(#131615 0 2px,#313432 3px,#101211 4px);
+}
+.vinyl span{
+  display:grid;
+  place-items:center;
+  width:40%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#ffb68f;
+  color:#20372f;
+  font:italic clamp(18px,2.1vw,30px) Georgia,serif;
+  animation:spin 8s linear infinite paused;
+}
+.vinyl span:before,.vinyl span:after{content:"✽";font-size:18px}
+.vinyl span:after{content:"●";font-size:12px}
+.vinyl.playing span{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.turntable audio{width:100%;max-width:380px;display:block;margin:auto}
+.songs button{
+  display:grid;
+  width:100%;
+  grid-template-columns:44px 1fr;
+  column-gap:18px;
+  padding:20px 0;
+  text-align:left;
+  align-items:center;
+  border-top:1px solid #faf6ec40;
+  font:26px Georgia,serif;
+}
+.songs button:last-child{border-bottom:1px solid #faf6ec40}
+.songs button:before{
+  content:"▶";
+  grid-row:span 2;
+  display:grid;
+  place-items:center;
+  height:42px;
+  border:1px solid #ffb68f;
+  border-radius:50%;
+  font:15px Arial;
+}
+.songs button[aria-pressed=true]:before{content:"Ⅱ";background:#ffb68f;color:#20372f}
+.songs button:hover,.songs button.selected{color:#ffb68f}
+.songs span{font:15px/1.5 Arial,sans-serif;color:#eee8dd;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.vinyl span{animation:none}}
+@media(max-width:700px){
+  .documental-frame svg{transform:rotate(-4deg) scale(1.02)}
+  .album{grid-template-columns:100%;gap:30px}
+  .vinyl{width:230px}
+}
+@media(min-width:901px){
+  nav{gap:1.6vw}
+}
+@media(min-width:901px) and (max-width:1150px){
+  .brand{max-width:220px;font-size:20px}
+  nav{font-size:13px}
+}
 </style>
 </head>
 
@@ -734,6 +843,7 @@ dialog a{
         <a href="#inicio">Inicio</a>
         <a href="#documental">El documental</a>
         <a href="#personas">Los protagonistas</a>
+        <a href="#musica">Música</a>
         <a href="#agenda">Programación</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -745,26 +855,32 @@ dialog a{
       <small>Un documental sobre el alzhéimer</small>
 
       <h1>
-        La canción que<br>
-        <em>nos cantarán</em>
+        <button class="play" type="button" aria-haspopup="dialog"
+          aria-label="Ver el tráiler de La canción que nos cantarán">
+          <svg viewBox="0 0 400 400" aria-hidden="true">
+            <defs>
+              <path id="titulo-arriba" d="M66 200 A134 134 0 0 1 334 200"/>
+              <path id="titulo-abajo" d="M29 200 A171 171 0 0 0 371 200"/>
+            </defs>
+            <circle cx="200" cy="200" r="115" fill="none" stroke="#fffaf063"/>
+            <g fill="#ffb68f"><circle cx="48" cy="200" r="5"/><circle cx="352" cy="200" r="5"/></g>
+            <text text-anchor="middle"><textPath href="#titulo-arriba" startOffset="50%">La canción que</textPath></text>
+            <text text-anchor="middle"><textPath href="#titulo-abajo" startOffset="50%">nos cantarán</textPath></text>
+          </svg>
+          <span aria-hidden="true"></span>
+        </button>
       </h1>
-
-      <button
-        class="play"
-        type="button"
-        aria-haspopup="dialog"
-        aria-label="Reproducir el tráiler"
-      >
-        <span aria-hidden="true"></span>
-        Ver el tráiler
-      </button>
+      <button class="trailer-label" type="button" aria-haspopup="dialog">Ver el tráiler</button>
 
     </div>
 
+    <div class="hero-footer">
     <a class="more" href="#documental">
       <b>↓</b>
       Descubre el documental
     </a>
+    <button class="motion" type="button" aria-label="Pausar el giro del título">Ⅱ</button>
+    </div>
 
   </div>
 </div>
@@ -789,7 +905,13 @@ dialog a{
             <use href="#petalos"/>
           </clipPath>
         </defs>
-        <use href="#petalos" fill="none" stroke="#bc7855" stroke-width=".0025" opacity=".72"/>
+        <g class="floral-outline" fill="#b65c38">
+          <use href="#petalos" fill="none" stroke="#ca7950" stroke-width=".005"/>
+          <g transform="translate(.49 .054)" stroke="#faf6ec" stroke-width=".003">
+            <path d="M0 0 C-.06 -.04 .06 -.04 0 0 C.04 -.06 .04 .06 0 0 C.06 .04 -.06 .04 0 0 C-.04 .06 -.04 -.06 0 0Z"/>
+            <circle r=".005" fill="#faf6ec"/>
+          </g>
+        </g>
       </svg>
       <img src="2050976.jpg" alt="Mujer sonriente con sombrero en el jardín">
     </div>
@@ -918,6 +1040,28 @@ dialog a{
 
   </section>
 
+  <section id="musica">
+    <div class="wrap">
+      <small>Cinco melodías de muestra</small>
+      <h2>La banda sonora <em>de nuestros recuerdos</em></h2>
+      <p>¿Qué canción te lleva de vuelta a casa? Escucha la que eligió cada protagonista.</p>
+      <div class="album">
+        <div class="turntable">
+          <div class="vinyl" aria-hidden="true"><span>Carmen</span></div>
+          <audio controls preload="metadata" src="carmen.wav" aria-label="Melodía de Carmen"></audio>
+          <div role="status"></div>
+        </div>
+        <div class="songs">
+          <button data-song="carmen">Carmen<span>«Mi madre la cantaba mientras tendía la ropa en el patio».</span></button>
+          <button data-song="luis">Luis<span>«Con esta abría el programa de los domingos».</span></button>
+          <button data-song="clara">Clara<span>«En la cinta se oye a mi abuela reírse a mitad del estribillo».</span></button>
+          <button data-song="manuel">Manuel<span>«Fue la primera que bailamos juntos. Le pisé los dos pies».</span></button>
+          <button data-song="daniel">Daniel<span>«Mi abuelo la silba cada vez que cruzamos el puente».</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap" id="agenda">
 
     <small>Programación</small>
@@ -994,10 +1138,65 @@ dialog a{
 </dialog>
 
 <script>
+const player = document.querySelector('.turntable audio');
+const vinyl = document.querySelector('.vinyl');
+const songs = [...document.querySelectorAll('.songs button')];
+const musicStatus = document.querySelector('.turntable [role=status]');
+let selectedSong = songs[0];
+function updateMusic(){
+  const playing = !player.paused && !player.ended;
+  vinyl.classList.toggle('playing', playing);
+  for (const song of songs) {
+    song.classList.toggle('selected', song === selectedSong);
+    song.setAttribute('aria-pressed', String(playing && song === selectedSong));
+  }
+}
+for (const song of songs) {
+  song.onclick = () => {
+    if (song === selectedSong && !player.paused) return player.pause();
+    musicStatus.textContent = '';
+    if (song !== selectedSong) {
+      selectedSong = song;
+      const name = song.firstChild.textContent;
+      vinyl.querySelector('span').textContent = name;
+      player.setAttribute('aria-label', 'Melodía de ' + name);
+      player.src = song.dataset.song + '.wav';
+    }
+    player.play().catch(error => {
+      if (error.name !== 'AbortError') musicStatus.textContent = 'No se ha podido reproducir la melodía.';
+    });
+  };
+}
+for (const event of ['playing','pause','ended','error']) player.addEventListener(event, updateMusic);
+updateMusic();
+
 const gallery = document.querySelector('.people');
 const portraits = [...gallery.querySelectorAll('figure')];
 const compact = matchMedia('(max-width:900px)');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const portraitFrame = document.querySelector('.documental-frame');
+const outline = portraitFrame.querySelector('.floral-outline');
+let framePending = false;
+function rotateOutline(){
+  framePending = false;
+  if (reduced.matches) {
+    outline.style.removeProperty('transform');
+    return;
+  }
+  const {top, height} = portraitFrame.getBoundingClientRect();
+  const progress = (innerHeight - top) / (innerHeight + height);
+  const angle = (Math.max(0, Math.min(1, progress)) - .5) * 240;
+  outline.style.transform = `rotate(${angle}deg)`;
+}
+function scheduleOutline(){
+  if (framePending) return;
+  framePending = true;
+  requestAnimationFrame(rotateOutline);
+}
+window.addEventListener('scroll', scheduleOutline, {passive:true});
+window.addEventListener('resize', scheduleOutline);
+reduced.addEventListener('change', scheduleOutline);
+rotateOutline();
 gallery.insertAdjacentHTML('afterend', `
   <div class="cast-controls">
     <button aria-label="Protagonista anterior">←</button>
@@ -1105,9 +1304,17 @@ selectPortrait(0, false);
 const dialog = document.querySelector('dialog');
 const frame = dialog.querySelector('iframe');
 const playButton = document.querySelector('.play');
+document.querySelector('.trailer-label').onclick = () => playButton.click();
+const motion = document.querySelector('.motion');
+motion.onclick = () => {
+  const paused = document.querySelector('.hero').classList.toggle('paused');
+  motion.textContent = paused ? '↻' : 'Ⅱ';
+  motion.setAttribute('aria-label', paused ? 'Reanudar el giro del título' : 'Pausar el giro del título');
+};
 const closeVideoButton = document.querySelector('.close-video');
 
 playButton.onclick = () => {
+  player.pause();
   dialog.showModal();
 
   frame.src =
