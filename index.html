@@ -573,6 +573,91 @@ dialog a{
   }
 }
 
+.cast-controls{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:24px;
+}
+.cast-controls button{
+  border:1px solid #29372d80;
+  border-radius:50%;
+  width:48px;
+  height:48px;
+  font:24px Georgia;
+}
+.cast-controls button:hover{background:#29372d;color:white}
+.cast-controls{justify-content:center}
+.people.interactive{
+  display:flex;
+  gap:12px;
+  height:clamp(420px,39vw,550px);
+}
+.interactive figure{
+  position:relative;
+  overflow:hidden;
+  min-width:0;
+  flex:1 1 0;
+  border-radius:14px;
+  background:#29372d;
+  color:#fffaf0;
+  transition:flex-grow .55s cubic-bezier(.2,.7,.25,1);
+}
+.interactive figure.active{flex-grow:3.3}
+.interactive img{
+  height:100%;
+  display:block;
+  filter:grayscale(90%);
+  transition:filter .5s;
+}
+.interactive .active img{filter:none}
+.interactive figcaption{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  padding:0 6px 26px;
+  font-size:clamp(19px,2vw,30px);
+  background:linear-gradient(transparent 45%,#101811ed);
+}
+.interactive .active figcaption{
+  align-items:flex-start;
+  padding:26px;
+  font-size:44px;
+  background:linear-gradient(transparent 30%,#101811fa);
+}
+.interactive figcaption button:after{content:"";position:absolute;inset:0}
+.interactive figure:focus-within{outline:3px solid #99452b;outline-offset:3px}
+.interactive figcaption span{display:none}
+.interactive .active span{display:block;animation:story .35s .25s backwards}
+@keyframes story{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:900px){
+  .people.interactive{
+    overflow:clip;
+    justify-content:center;
+    touch-action:pan-y pinch-zoom;
+    height:clamp(410px,108vw,520px);
+    padding:6px;
+    margin:24px -6px 0;
+  }
+  .interactive figure{flex:0 0 90%}
+  .interactive figure.active{flex-grow:0}
+  .interactive img{filter:none}
+  .interactive figure figcaption,.interactive .active figcaption{
+    align-items:flex-start;
+    padding:20px;
+    font-size:36px;
+    background:linear-gradient(transparent 32%,#101811fa);
+  }
+  .interactive figure figcaption span{display:block;animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .interactive figure,.interactive img{transition:none}
+  .interactive .active span{animation:none}
+}
+
 /* REDUCCIÓN DE MOVIMIENTO */
 
 @media(prefers-reduced-motion:reduce){
@@ -875,6 +960,70 @@ dialog a{
 </dialog>
 
 <script>
+const gallery = document.querySelector('.people');
+const portraits = [...gallery.querySelectorAll('figure')];
+const compact = matchMedia('(max-width:900px)');
+const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+gallery.insertAdjacentHTML('afterend', `
+  <div class="cast-controls">
+    <button aria-label="Protagonista anterior">←</button>
+    <button aria-label="Siguiente protagonista">→</button>
+  </div>`);
+const controls = gallery.nextElementSibling;
+let current = 0;
+const middle = Math.floor(portraits.length / 2);
+function selectPortrait(index, animate = true) {
+  const previous = portraits.map(card => card.getBoundingClientRect().left);
+  current = (index + portraits.length) % portraits.length;
+  portraits.forEach((card, i) => {
+    card.style.order = (i - current + middle + portraits.length) % portraits.length;
+    card.classList.toggle('active', i === current);
+    card.querySelector('button').setAttribute('aria-pressed', String(i === current));
+  });
+  portraits.forEach((card, i) => {
+    card.getAnimations().filter(a => a.id === 'slide').forEach(a => a.cancel());
+    if (!animate || reduced.matches) return;
+    const delta = previous[i] - card.getBoundingClientRect().left;
+    const wrap = Math.abs(delta) > gallery.clientWidth * (compact.matches ? 2.5 : .65);
+    card.animate(wrap ? [{opacity:0},{opacity:1}] :
+      [{transform:`translateX(${delta}px)`},{transform:'translateX(0)'}],
+      {id:'slide',duration:450,easing:'cubic-bezier(.2,.7,.25,1)'});
+  });
+}
+portraits.forEach((card, i) => {
+  const caption = card.querySelector('figcaption');
+  const button = document.createElement('button');
+  button.textContent = caption.firstChild.textContent.trim();
+  caption.firstChild.replaceWith(button);
+  button.onclick = () => selectPortrait(i);
+  button.onkeydown = event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    selectPortrait(i + (event.key === 'ArrowRight' ? 1 : -1));
+    portraits[current].querySelector('button').focus({preventScroll:true});
+  };
+});
+controls.querySelectorAll('button').forEach((button, i) => {
+  button.onclick = () => selectPortrait(current + (i ? 1 : -1));
+});
+let start;
+gallery.addEventListener('touchstart', event => {
+  start = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive:true});
+gallery.addEventListener('touchend', event => {
+  if (!start) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+  start = null;
+  if (Math.abs(dx) > Math.max(35, Math.abs(dy))) {
+    if (event.cancelable) event.preventDefault();
+    selectPortrait(current + (dx < 0 ? 1 : -1));
+  }
+});
+gallery.classList.add('interactive');
+selectPortrait(0, false);
+
 const dialog = document.querySelector('dialog');
 const frame = dialog.querySelector('iframe');
 const playButton = document.querySelector('.play');
