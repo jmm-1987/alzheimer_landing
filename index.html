@@ -325,9 +325,27 @@ h2{
   align-items:center;
 }
 
-#documental img{
+.documental-frame{
+  position:relative;
   width:100%;
-  height:clamp(410px,36vw,540px);
+  aspect-ratio:1 / 1.06;
+  max-width:540px;
+}
+.documental-frame svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:rotate(-5deg) scale(1.035);
+  overflow:visible;
+}
+#documental img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  clip-path:url(#flor);
   object-fit:cover;
   object-position:center 25%;
 }
@@ -553,10 +571,6 @@ dialog a{
     gap:32px;
   }
 
-  #documental img{
-    height:420px;
-  }
-
   .people{
     grid-template-columns:1fr 1fr;
     gap:30px 16px;
@@ -759,10 +773,26 @@ dialog a{
 
   <section class="wrap" id="documental">
 
-    <img
-      src="2050976.jpg"
-      alt="Mujer sonriente con sombrero en el jardín"
-    >
+    <div class="documental-frame">
+      <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <path id="petalos" d="M.49 .054
+            C.65 -.038 .82 .043 .856 .19
+            C.99 .229 1.03 .397 .945 .515
+            C1.026 .66 .94 .822 .803 .848
+            C.743 .988 .592 1.017 .474 .943
+            C.33 1.022 .171 .95 .15 .803
+            C.006 .747 -.026 .592 .058 .467
+            C-.014 .325 .062 .177 .211 .154
+            C.266 .026 .393 -.006 .49 .054Z"/>
+          <clipPath id="flor" clipPathUnits="objectBoundingBox">
+            <use href="#petalos"/>
+          </clipPath>
+        </defs>
+        <use href="#petalos" fill="none" stroke="#bc7855" stroke-width=".0025" opacity=".72"/>
+      </svg>
+      <img src="2050976.jpg" alt="Mujer sonriente con sombrero en el jardín">
+    </div>
 
     <div>
 
