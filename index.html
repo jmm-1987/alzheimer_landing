@@ -590,6 +590,10 @@ dialog a{
 .cast-controls{justify-content:center}
 .people.interactive{
   display:flex;
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  overflow:clip;
+  overflow-clip-margin:5px;
   gap:12px;
   height:clamp(420px,39vw,550px);
 }
@@ -973,9 +977,10 @@ const controls = gallery.nextElementSibling;
 let current = 0;
 const middle = Math.floor(portraits.length / 2);
 function selectPortrait(index, animate = true) {
-  const previous = portraits.map(card => card.getBoundingClientRect().left);
+  const previous = animate && portraits.map(card => card.getBoundingClientRect().left);
   current = (index + portraits.length) % portraits.length;
   portraits.forEach((card, i) => {
+    card.style.transform = '';
     card.style.order = (i - current + middle + portraits.length) % portraits.length;
     card.classList.toggle('active', i === current);
     card.querySelector('button').setAttribute('aria-pressed', String(i === current));
@@ -1006,21 +1011,64 @@ portraits.forEach((card, i) => {
 controls.querySelectorAll('button').forEach((button, i) => {
   button.onclick = () => selectPortrait(current + (i ? 1 : -1));
 });
-let start;
-gallery.addEventListener('touchstart', event => {
-  start = event.touches.length === 1 ? event.touches[0] : null;
-}, {passive:true});
-gallery.addEventListener('touchend', event => {
-  if (!start) return;
-  const end = event.changedTouches[0];
-  const dx = end.clientX - start.clientX;
-  const dy = end.clientY - start.clientY;
-  start = null;
-  if (Math.abs(dx) > Math.max(35, Math.abs(dy))) {
-    if (event.cancelable) event.preventDefault();
-    selectPortrait(current + (dx < 0 ? 1 : -1));
-  }
+let drag;
+let dragged = false;
+gallery.addEventListener('dragstart', event => event.preventDefault());
+gallery.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  dragged = false;
+  drag = {id:event.pointerId, x:event.clientX, y:event.clientY,
+    time:event.timeStamp, offset:0, speed:0};
 });
+gallery.addEventListener('pointermove', event => {
+  if (!drag || drag.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x;
+  if (!dragged) {
+    if (Math.abs(dx) < 5 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
+    dragged = true;
+    gallery.setPointerCapture(drag.id);
+    const active = portraits[current];
+    drag.step = compact.matches ? active.getBoundingClientRect().width + 12 : gallery.clientWidth / 4;
+    // Pick up a moving portrait at its current position.
+    const rect = active.getBoundingClientRect();
+    const bounds = gallery.getBoundingClientRect();
+    drag.offset = rect.left + rect.width / 2 - bounds.left - bounds.width / 2;
+    selectPortrait(current, false);
+  }
+  const dt = Math.max(1, event.timeStamp - drag.time);
+  drag.speed = .35 * drag.speed + .65 * dx / dt;
+  drag.x = event.clientX;
+  drag.time = event.timeStamp;
+  drag.offset += dx;
+  if (compact.matches) {
+    const steps = Math.round(drag.offset / drag.step);
+    if (steps) {
+      drag.offset -= steps * drag.step;
+      selectPortrait(current - steps, false);
+    }
+  } else {
+    drag.offset = Math.max(-drag.step, Math.min(drag.step, drag.offset));
+  }
+  for (const card of portraits) card.style.transform = `translate3d(${drag.offset}px,0,0)`;
+});
+function releasePortrait(event) {
+  if (!drag || drag.id !== event.pointerId) return;
+  if (dragged) {
+    const speed = event.type === 'pointerup' && event.timeStamp - drag.time < 90 ? drag.speed : 0;
+    const projected = drag.offset + (reduced.matches ? 0 : speed * 150);
+    const step = Math.max(-1, Math.min(1, Math.round(projected / drag.step)));
+    selectPortrait(current - step);
+  }
+  drag = null;
+}
+gallery.addEventListener('pointerup', releasePortrait);
+gallery.addEventListener('pointercancel', releasePortrait);
+gallery.addEventListener('lostpointercapture', event => {
+  if (event.target === gallery) releasePortrait(event);
+});
+gallery.addEventListener('click', event => {
+  if (dragged && event.detail) event.stopPropagation();
+}, true);
 gallery.classList.add('interactive');
 selectPortrait(0, false);
 
