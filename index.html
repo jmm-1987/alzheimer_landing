@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La memoria de los dos · Memoria Viva</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body,h1,h2,figure{margin:0}
+body{background:#faf6ec;color:#29372d;font:17px/1.65 Arial,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;border:none;background:none;cursor:pointer;padding:0}
+.wrap{width:min(86%,1240px);margin:auto}
+#inicio{position:relative;isolation:isolate;color:#fffaf0;background:#191e17}
+#inicio:before,#inicio:after{content:"";position:absolute;inset:0;z-index:-1}
+#inicio:before{left:18%;background:url(3768131.jpg) center 46%/cover}
+#inicio:after{background:linear-gradient(90deg,#191e17 18%,rgba(25,30,23,.72) 33%,transparent 65%),linear-gradient(#12170fc9,transparent 32%,transparent 64%,#171c1499)}
+header,nav,.brand,.play,.more,.date{display:flex;align-items:center}
+header,.date{justify-content:space-between}
+header{height:94px;border-bottom:1px solid #ffffff50}
+.brand{gap:10px;font:26px Georgia;letter-spacing:-1px}
+svg,em{color:#ffb68f}
+nav{gap:clamp(18px,3vw,54px);font-size:15px}
+nav a:hover,.more:hover{color:#ffb68f}
+nav a:first-child{border-bottom:2px solid #ffb68f}
+nav a:last-child{border:1px solid #ffffffad;padding:8px 23px;border-radius:32px}
+#menu{display:none}
+.hero{min-height:clamp(545px,68vh,780px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:65px 0}
+small,.more{font:bold 12px Arial;letter-spacing:2.4px;text-transform:uppercase;display:flex;align-items:center;gap:15px}
+small{color:#a3482e}
+small:before{content:"";width:42px;height:2px;background:currentColor}
+.hero small{color:#ffbd98}
+h1,h2{font:normal clamp(68px,7.8vw,118px)/.98 Georgia;letter-spacing:-.055em;margin:26px 0 39px}
+.play{gap:17px;font-size:17px;font-weight:bold}
+.play span{display:grid;place-items:center;width:68px;height:68px;background:#ffb68f;border-radius:50%;transition:.2s}
+.play span:after{content:"";border:10px solid transparent;border-left:16px solid #242d23;transform:translateX(7px)}
+.play:hover span{transform:scale(1.09)}
+.more{padding-bottom:32px;font-size:10px;width:max-content}
+.more b{font:26px Arial;color:#ffb68f}
+section{padding:95px 0}
+h2{font-size:clamp(44px,4.7vw,74px);margin:22px 0 30px}
+#documental{display:grid;grid-template-columns:43% 1fr;gap:9%;align-items:center}
+#documental img{width:100%;height:clamp(410px,36vw,540px);object-fit:cover;object-position:center 25%}
+.link{display:inline-block;border-bottom:1px solid;margin-top:12px;font-weight:bold;color:#97422b}
+#personas{background:#efe8d9}
+.people{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:45px}
+figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+figcaption,.date strong{font:26px Georgia}
+figcaption span{display:block;font:15px/1.6 Arial;margin-top:10px}
+.date{border-top:1px solid #29372d44;padding:22px 0;gap:15px}
+.date>*{flex:1}
+.date time{text-align:right}
+footer{background:#25342a;color:#fffaf0;padding:65px 0}
+footer p{font-size:14px;opacity:.8;margin-top:45px}
+dialog{width:min(960px,94%);padding:0;border:none;background:transparent;color:white}
+dialog::backdrop{background:#111c}
+dialog button{display:block;margin-left:auto}
+iframe{display:block;width:100%;aspect-ratio:16/9;border:none;background:black}
+@media(max-width:900px){
+#menu{display:block}
+nav{display:none;position:absolute;top:75px;left:0;width:100%;background:#223024;padding:28px;flex-direction:column;z-index:2}
+nav.open{display:flex}
+header{height:75px}
+.people{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:700px){
+#inicio:before{left:0;background-position:60% center}
+#inicio:after{background:linear-gradient(#151a11bd,transparent 25%,#151a1122 40%,#151a11ee 80%)}
+.hero{min-height:590px;justify-content:flex-end;padding-bottom:38px}
+h1{font-size:14vw;margin:20px 0 29px}
+small{font-size:10px;letter-spacing:1.6px}
+.play span{width:54px;height:54px}
+.more{padding-bottom:18px}
+section{padding:55px 0}
+#documental{display:flex;flex-direction:column-reverse;gap:32px}
+.people{grid-template-columns:1fr 1fr;gap:30px 16px}
+.date{align-items:flex-start;flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<body>
+<div id="inicio"><div class="wrap">
+<header>
+<a class="brand" href="#inicio"><svg width="44" height="44" viewBox="-25 -25 50 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<ellipse id="petal" cy="-11" ry="12" rx="6"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></svg>Memoria Viva</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menú ☰</button>
+<nav id="nav"><a href="#inicio">Inicio</a><a href="#documental">El documental</a><a href="#personas">Los protagonistas</a><a href="#agenda">Programación</a><a href="#contacto">Contacto</a></nav>
+</header>
+<div class="hero">
+<small>Un documental sobre el alzhéimer</small>
+<h1>La memoria<br><em>de los dos</em></h1>
+<button class="play" aria-haspopup="dialog"><span></span>Ver el tráiler</button>
+</div>
+<a class="more" href="#documental"><b>↓</b> Descubre el documental</a>
+</div></div>
+<main>
+<section class="wrap" id="documental">
+<img src="2050976.jpg" alt="Mujer sonriente con sombrero en el jardín">
+<div><small>El documental</small>
+<h2>¿A qué suena<br>un recuerdo?</h2>
+<p>Para Carmen, al ruido de unas tijeras de podar. Para Luis, a la primera canción que bailó con su mujer. Cada domingo, sus nietos llevan una grabadora a casa para escuchar las historias que hay detrás de esos sonidos.</p>
+<p>Durante un año acompañamos a cinco personas que conviven con el alzhéimer en su familia. Entre paseos, sobremesas y algún que otro baile, juntos van creando un álbum que se escucha con los ojos cerrados.</p>
+<a class="link" href="#agenda">Ver próximas proyecciones ↗</a></div>
+</section>
+<section id="personas"><div class="wrap"><small>Los protagonistas</small><h2>Cinco voces, un álbum</h2>
+<div class="people">
+<figure><img loading="lazy" src="2050994.jpg" alt=""><figcaption>Carmen<span>Guarda semillas de cada primavera en sobres con fecha.</span></figcaption></figure>
+<figure><img loading="lazy" src="3831645.jpg" alt=""><figcaption>Luis<span>Fue locutor de radio y todavía presenta cada canción.</span></figcaption></figure>
+<figure><img loading="lazy" src="762080.jpg" alt=""><figcaption>Clara<span>Empezó el álbum con una entrevista a su abuela Carmen.</span></figcaption></figure>
+<figure><img loading="lazy" src="2774292.jpg" alt=""><figcaption>Manuel<span>Reconoce a cada vecino por sus pasos en la escalera.</span></figcaption></figure>
+<figure><img loading="lazy" src="1681010.jpg" alt=""><figcaption>Daniel<span>Graba los paseos con su abuelo Manuel por el barrio.</span></figcaption></figure>
+</div></div></section>
+<section class="wrap" id="agenda"><small>Programación</small><h2>Próximas proyecciones</h2>
+<div class="date"><strong>Mérida</strong><span>Centro Cultural del Río</span><time>12 marzo 2027 · 19:00</time></div>
+<div class="date"><strong>Cáceres</strong><span>Sala Mirador</span><time>26 marzo 2027 · 18:30</time></div>
+</section>
+</main>
+<footer id="contacto"><div class="wrap"><h2>¿Organizamos una proyección?</h2>
+<a href="mailto:hola@example.com">hola@example.com ↗</a>
+<p>Memoria Viva · Maqueta con vídeo, personajes, programación y contacto de muestra. Fotografías de Pexels.</p></div></footer>
+<dialog aria-label="Tráiler de muestra">
+<button>Cerrar ×</button>
+<iframe title="Vídeo de muestra de YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ">Abrir en YouTube ↗</a>
+</dialog>
+<script>
+const dialog=document.querySelector('dialog'), frame=dialog.querySelector('iframe');
+document.querySelector('.play').onclick=()=>{
+ dialog.showModal();
+ frame.src='https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1';
+};
+dialog.onclick=e=>{if(e.target===dialog || e.target.matches('button')) dialog.close()};
+dialog.onclose=()=>frame.removeAttribute('src');
+const menu=document.querySelector('#menu'), nav=document.querySelector('nav');
+function toggleMenu(open){
+ nav.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',open);
+}
+menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
+nav.onclick=()=>toggleMenu(false);
+</script>
+</body></html>
